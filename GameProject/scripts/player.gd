@@ -5,10 +5,14 @@ signal damaged(amount:float)
 signal power_up
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const JUMP_VELOCITY = 5.5
 const MAX_HEALTH=100
+#
+@onready var animation_player=$Rogue_Hooded/Rig_Medium/AnimationPlayer
 
 var health:float=MAX_HEALTH
+
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -18,6 +22,8 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		animation_player.play("Rogue/Jump_Full_Short")
+		#print(animation_player)
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -26,6 +32,7 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
+		animation_player.play("Rogue/Running_A")
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
@@ -37,3 +44,6 @@ func take_damage(amount)->void:
 	else:
 		health-=amount
 		damaged.emit(amount)
+
+func handle_animation()->void:
+	pass

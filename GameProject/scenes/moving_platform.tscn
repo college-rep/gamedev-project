@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c6w6j5ukrvil5"]
+
+[ext_resource type="Script" uid="uid://cxrmibapnciar" path="res://scripts/moving_platform.gd" id="1_ms375"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jyhfb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbp6d"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
+
+[sub_resource type="Animation" id="Animation_cbp6d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ms375"]
+resource_name = "horizontal_movement"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1tdcd"]
+resource_name = "vertical_movement"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 2, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1tdcd"]
+_data = {
+&"RESET": SubResource("Animation_cbp6d"),
+&"horizontal_movement": SubResource("Animation_ms375"),
+&"vertical_movement": SubResource("Animation_1tdcd")
+}
+
+[node name="moving_platform" type="AnimatableBody3D" unique_id=1631355885]
+transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_ms375")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2128100444]
+mesh = SubResource("BoxMesh_jyhfb")
+surface_material_override/0 = SubResource("StandardMaterial3D_cbp6d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=493752243]
+shape = SubResource("BoxShape3D_jyhfb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=519622963]
+libraries/ = SubResource("AnimationLibrary_1tdcd")

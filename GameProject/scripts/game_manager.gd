@@ -10,8 +10,6 @@ func _ready() -> void:
 	player.died.connect(_on_player_died)
 	player.damaged.connect(_on_player_damaged)
 	
-	$TestEnvironment/Area3D.look_at(%CharacterBody3D.position,Vector3.UP)
-	$TestEnvironment/Area3D.update_velocity()
 	summon_air_projectile(player,2,1,3)
 	test_function()
 
