@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dgfe4ehebufqm"]
+
+[ext_resource type="Material" uid="uid://n31dc205sbvr" path="res://assets/materials/enemy_arrow_standard_material_3d.tres" id="1_3ykvv"]
+[ext_resource type="Script" uid="uid://o8pbkwmxhm7f" path="res://scripts/enemy_projectile.gd" id="1_gaww0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ternb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_eaq8r"]
+
+[node name="Area3D" type="Area3D" unique_id=944327333]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+script = ExtResource("1_gaww0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=506243272]
+shape = SubResource("SphereShape3D_ternb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=933508100]
+material_override = ExtResource("1_3ykvv")
+mesh = SubResource("SphereMesh_eaq8r")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
