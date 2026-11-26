@@ -1,7 +1,7 @@
-extends AnimatableBody3D
+extends Node3D
 
 
-@onready var animation_player=$AnimationPlayer
+@onready var animation_player=$moving_platform/AnimationPlayer
 @onready var current_animation="horizontal_movement"
 @export var animation_index=0
 @onready var animation_list=["horizontal_movement","vertical_movement"]

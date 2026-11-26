@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://mdbwhs8vy0d0"]
+
+[ext_resource type="Script" uid="uid://cvc887g5tolyn" path="res://scripts/projectile_shooter.gd" id="1_qb8md"]
+[ext_resource type="PackedScene" uid="uid://dgfe4ehebufqm" path="res://scenes/enemy_arrow.tscn" id="2_fxguu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qb8md"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jyhfb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
+
+[node name="ProjectileShooter" type="Node3D" unique_id=407278833]
+script = ExtResource("1_qb8md")
+projectile_scene = ExtResource("2_fxguu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=649892510]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1276520664]
+material_override = SubResource("StandardMaterial3D_qb8md")
+mesh = SubResource("BoxMesh_jyhfb")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2033066992]
+shape = SubResource("BoxShape3D_jyhfb")
+
+[node name="Timer" type="Timer" parent="." unique_id=1363809154]

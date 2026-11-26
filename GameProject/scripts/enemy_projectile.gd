@@ -15,6 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+	
 func _physics_process(delta: float) -> void:
 	global_position+=velocity*delta
 
@@ -22,9 +23,12 @@ func update_velocity()->void:
 	forward_direction = -global_transform.basis.z
 	velocity=forward_direction*speed
 
-
 func _on_body_entered(body: Node3D) -> void:
 	#if body.has_signal("power_up"):
 	if body.name=="CharacterBody3D":
 		body.take_damage(damage)
+	queue_free()
+
+
+func _on_area_entered(area: Area3D) -> void:
 	queue_free()
