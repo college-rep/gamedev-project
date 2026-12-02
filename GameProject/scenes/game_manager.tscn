@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cbg4wifbdxxax"]
 
 [ext_resource type="Script" uid="uid://d1hlow3ktbgjd" path="res://scripts/game_manager.gd" id="1_udu3i"]
-[ext_resource type="Script" uid="uid://8ugqshcf6pfo" path="res://scripts/player.gd" id="2_oo155"]
-[ext_resource type="PackedScene" uid="uid://ceanfalatbfpd" path="res://scenes/rogue_hooded.tscn" id="3_eaq8r"]
+[ext_resource type="PackedScene" uid="uid://ilnt3r8h2qw7" path="res://scenes/player.tscn" id="3_jdad8"]
 [ext_resource type="PackedScene" uid="uid://mdbwhs8vy0d0" path="res://scenes/ProjectileShooter.tscn" id="3_q8mjp"]
 [ext_resource type="PackedScene" uid="uid://c6w6j5ukrvil5" path="res://scenes/MovingPlatform.tscn" id="3_ternb"]
+[ext_resource type="PackedScene" uid="uid://d3clcr3cga85l" path="res://scenes/ModularPlatform.tscn" id="4_jdad8"]
 [ext_resource type="PackedScene" uid="uid://dgfe4ehebufqm" path="res://scenes/enemy_arrow.tscn" id="4_oo155"]
+[ext_resource type="PackedScene" uid="uid://csr8cjnmbpnei" path="res://scenes/DeathZone.tscn" id="5_q8mjp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g6lxj"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,8 +18,6 @@ sky_material = SubResource("ProceduralSkyMaterial_g6lxj")
 [sub_resource type="Environment" id="Environment_2mxnn"]
 background_mode = 2
 sky = SubResource("Sky_l1cpo")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
 
 [node name="GameManager" type="Control" unique_id=127075380]
 layout_mode = 3
@@ -34,16 +33,21 @@ arrow_scene = ExtResource("4_oo155")
 environment = SubResource("Environment_2mxnn")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1994149323]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 10.8960905, 0)
 shadow_enabled = true
+
+[node name="CharacterBody3D" parent="." unique_id=1531953430 instance=ExtResource("3_jdad8")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9280028, 1.1112113, 0)
 
 [node name="TestEnvironment" type="Node3D" parent="." unique_id=1216730294]
 
 [node name="ProjectileShooter" parent="TestEnvironment" unique_id=407278833 instance=ExtResource("3_q8mjp")]
 transform = Transform3D(-0.703956, 0, -0.7102436, 0, 1, 0, 0.7102436, 0, -0.703956, 2.89896, 0.7941356, -4.7672896)
 
-[node name="ProjectileShooter5" parent="TestEnvironment" unique_id=1315149857 instance=ExtResource("3_q8mjp")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2.89896, 5.565419, -9.74051)
+[node name="ProjectileShooter7" parent="TestEnvironment" unique_id=1127597431 instance=ExtResource("3_q8mjp")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 2.89896, 5.565419, 6.519908)
+mode = 1
 
 [node name="ProjectileShooter2" parent="TestEnvironment" unique_id=1548290506 instance=ExtResource("3_q8mjp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1872306, 0.7941356, -4.7672896)
@@ -58,8 +62,9 @@ interval = 3.0
 
 [node name="ProjectileShooter6" parent="TestEnvironment" unique_id=1313469403 instance=ExtResource("3_q8mjp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7998233, 0.7941356, -23.6794)
+mode = 1
 
-[node name="MovingPlatform" parent="TestEnvironment" unique_id=1457987421 instance=ExtResource("3_ternb")]
+[node name="MovingPlatform" parent="TestEnvironment" unique_id=197187835 instance=ExtResource("3_ternb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4933777, 0, 0)
 
 [node name="MovingPlatform5" parent="TestEnvironment" unique_id=1765327058 instance=ExtResource("3_ternb")]
@@ -93,20 +98,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4442434, -1, -19.272224)
 use_collision = true
 size = Vector3(5, 1, 10)
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="TestEnvironment" unique_id=717776978]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9280028, 1.1112113, 0)
-script = ExtResource("2_oo155")
+[node name="Area3D" parent="TestEnvironment" unique_id=40697010 instance=ExtResource("5_q8mjp")]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, -13.650327, 0)
 
-[node name="Camera3D" type="Camera3D" parent="TestEnvironment/CharacterBody3D" unique_id=421607281]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 1, 6)
+[node name="PlatformNodes" type="Node3D" parent="TestEnvironment" unique_id=1774640866]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TestEnvironment/CharacterBody3D" unique_id=125812437]
-transform = Transform3D(0.7, 0, 0, 0, 2, 0, 0, 0, 0.7, 0, 0, 0)
-shape = SubResource("BoxShape3D_jyhfb")
+[node name="ModularPlatform" parent="TestEnvironment/PlatformNodes" unique_id=1457987421 instance=ExtResource("4_jdad8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9053297, 0, -20.101643)
 
-[node name="Rogue_Hooded" parent="TestEnvironment/CharacterBody3D" unique_id=1546527616 instance=ExtResource("3_eaq8r")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1.0777471, 0)
+[node name="ModularPlatform2" parent="TestEnvironment/PlatformNodes" unique_id=1811999929 instance=ExtResource("4_jdad8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9053297, 0, -26.756142)
+
+[node name="ModularPlatform4" parent="TestEnvironment/PlatformNodes" unique_id=1796083891 instance=ExtResource("4_jdad8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1532993, 0, -11.238644)
+
+[node name="ModularPlatform3" parent="TestEnvironment/PlatformNodes" unique_id=2099619234 instance=ExtResource("4_jdad8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9053297, 0, -33.23642)
 
 [node name="Timer" type="Timer" parent="." unique_id=1117983208]
 
@@ -119,4 +126,4 @@ text = "0"
 
 [node name="Timer2" type="Timer" parent="." unique_id=135644714]
 
-[connection signal="tree_entered" from="TestEnvironment/CharacterBody3D/CollisionShape3D" to="." method="_on_collision_shape_3d_tree_entered"]
+[node name="LevelNode" type="Node3D" parent="." unique_id=1163599490]

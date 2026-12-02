@@ -4,35 +4,43 @@ extends Node3D
 @export var damage=20
 @export var mode=0
 @export var active=true
-@export var interval:float=1.0
+@export var interval:float=2.0
 
-var velocity=1
+var target:Node3D
+var projectile_velocity=3.0
 var forward_direction:Vector3=Vector3.UP
 
 func _ready() -> void:
+	target=%CharacterBody3D
 	if(active):
-		print("hello")
 		start_shooting_loop()
 
 func _physics_process(delta: float) -> void:
 	pass
 
-func start_shooting_loop()->void:
+func start_shooting_loop(body:Node3D=null)->void:
 	while(active):
-		shoot()
+		if(mode==0):
+			shoot()
+		elif(mode==1):
+			if(target==null):
+				print("target is null")
+				shoot()
+			else:
+				shoot_at(target)
 		$Timer.start(self.interval)
 		await $Timer.timeout
 func shoot()->void:
 	var projectile=projectile_scene.instantiate()
 	projectile.get_child(0).disabled=true
 	projectile.damage=damage
-	projectile.position=Vector3(0,0,1)
-	add_child(projectile)
+	projectile.position=global_position-global_transform.basis.z.normalized()
+	get_parent().add_child.call_deferred(projectile)
+	projectile.velocity=-global_transform.basis.z.normalized()*projectile_velocity
 	projectile.get_child(0).disabled=false
-	projectile.velocity=global_transform.basis.z.normalized()
 
 func shoot_at(body:Node3D)->void:
-	pass
-
+	look_at(body.global_position)
+	shoot()
 func start()->void:
 	pass

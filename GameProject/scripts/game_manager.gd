@@ -4,6 +4,7 @@ extends Control
 @export var arrow_scene: PackedScene
 
 @onready var player = %CharacterBody3D
+@onready var player_camera=player.get_node("Camera3D")
 # Called when the node enters the scene tree for the first time.
 @onready var timer=$Timer
 @onready var timer2=$Timer2
@@ -15,15 +16,13 @@ func _ready() -> void:
 	player.died.connect(_on_player_died)
 	player.damaged.connect(_on_player_damaged)
 	summon_air_projectile(player,2,1,3)
-	test_function()
+	#test_function()
 	health_label.text=str(player.health)
 
 
 func _physics_process(delta: float) -> void:
-	if not player.is_on_floor():
-		player.velocity += player.get_gravity() * delta
-	player.move_and_slide()
-	handle_vertical_rotation(delta)
+	pass
+	#handle_rotation(delta)
 
 func point_to_player(node:Node3D)->void:
 	node.look_at(%CharacterBody3D.position,Vector3.UP)
@@ -50,6 +49,7 @@ func summon_air_projectile(body:Node3D,height:float,cell_size:int,grid_size:int=
 	add_child(projectile)
 	projectile.global_position=Vector3(body.global_position.x+randi_range(-grid_size,grid_size),height,body.global_position.z+randi_range(-grid_size,grid_size))
 	point_to_player(projectile)
+	projectile.update_velocity(10)
 	projectile.get_child(0).disabled=false
 func test_function()->void:
 	print("start")
@@ -59,11 +59,19 @@ func test_function()->void:
 		await timer.timeout
 		summon_air_projectile(player,3,1,3)
 		
-func handle_vertical_rotation(delta: float)->void:
+func handle_rotation(delta: float)->void:
 	var input_cam_dir := Input.get_vector("right_stick_left", "right_stick_right", "right_stick_up", "right_stick_down")
-	if(input_cam_dir.y<-0.2):
-		$TestEnvironment/CharacterBody3D/Camera3D.rotation_degrees+=Vector3(1,0,0)
-		$TestEnvironment/CharacterBody3D/Camera3D.position+=Vector3(0,1*delta,10*delta)
-	if(input_cam_dir.y>0.2):
-		$TestEnvironment/CharacterBody3D/Camera3D.rotation_degrees-=Vector3(1,0,0)
-		$TestEnvironment/CharacterBody3D/Camera3D.position-=Vector3(0,1*delta,10*delta)
+	var cam_rotation_x=player_camera.rotation_degrees.x
+	if(input_cam_dir.y<-0.2 and cam_rotation_x<60):
+		player_camera.rotation_degrees+=Vector3(3,0,0)
+		if cam_rotation_x<0:
+			player_camera.position-=Vector3(0,15*delta,-12*delta)
+		else:
+			player_camera.position+=Vector3(0,-10*delta,-10*delta)
+		
+	elif(input_cam_dir.y>0.2 and cam_rotation_x>-90):
+		player_camera.rotation_degrees-=Vector3(3,0,0)
+		if(cam_rotation_x<0):
+			player_camera.position+=Vector3(0,15*delta,-12*delta)
+		else:
+			player_camera.position-=Vector3(0,-10*delta,-10*delta)

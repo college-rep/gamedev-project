@@ -4,15 +4,22 @@ signal died
 signal damaged(amount:float)
 signal power_up
 
-const SPEED = 8.0
+const SPEED = 12.0
 const JUMP_VELOCITY = 15
+const FALL_MULTIPLIER=1.0
+const COYOTE_TIME := 0.15
 const MAX_HEALTH=100
 #
+@onready var player_camera=get_node("Camera3D")
 @onready var animation_player=$Rogue_Hooded/Rig_Medium/AnimationPlayer
 
+var coyote_timer:=COYOTE_TIME
 var health:float=MAX_HEALTH
 var direction=Vector3.ZERO
 
+
+func _ready() -> void:
+	pass
 
 func _physics_process(delta: float) -> void:
 	if(health==0):
@@ -21,9 +28,8 @@ func _physics_process(delta: float) -> void:
 		return
 	handle_movement(delta)
 	handle_animation()
-	#move_and_slide()
 func take_damage(amount)->void:
-	if((health-amount)<0):
+	if((health-amount)<=0):
 		health=0
 		died.emit()
 		animation_player.play("Rogue/Death_A")
@@ -33,10 +39,13 @@ func take_damage(amount)->void:
 		animation_player.play("Rogue/Hit_B")
 
 func handle_movement(delta: float)->void:
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	if is_on_floor():
+		coyote_timer=COYOTE_TIME
+	else:
+		velocity += get_gravity() * delta*(FALL_MULTIPLIER if velocity.y < 0.0 else 1.0)
+		coyote_timer-=delta
 	# Handle jump.
-	if Input.is_action_just_pressed("a") and is_on_floor():
+	if Input.is_action_just_pressed("a") and coyote_timer>0.0:
 		velocity.y = JUMP_VELOCITY
 		animation_player.play("Rogue/Jump_Full_Short")
 
@@ -50,26 +59,37 @@ func handle_movement(delta: float)->void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-	var input_cam_dir := Input.get_vector("right_stick_left", "right_stick_right", "right_stick_up", "right_stick_down")
-	#print(int(input_cam_dir.x)%1)
-	#print(-1%1)
-	#print(input_cam_dir.x)
-	#print(input_cam_dir.y)
-	if(input_cam_dir.x<0):
-		rotation_degrees+=Vector3(0,3,0)
-	if(input_cam_dir.x>0):
-		rotation_degrees-=Vector3(0,3,0)
+	move_and_slide()
+	handle_rotation(delta)
 func handle_animation()->void:
-	#if not is_on_floor():
 	if(health==0):
 		return
 	elif animation_player.current_animation=="Rogue/Jump_Full_Short":
 		pass
 	elif animation_player.current_animation=="Rogue/Hit_B":
 		pass
+	elif direction:
+		animation_player.play("Rogue/Running_A")
 	else:
-		if direction:
-			animation_player.play("Rogue/Running_A")
+		animation_player.play("Rogue/Idle_B")
+
+func handle_rotation(delta: float)->void:
+	var input_cam_dir := Input.get_vector("right_stick_left", "right_stick_right", "right_stick_up", "right_stick_down")
+	var cam_rotation_x=player_camera.rotation_degrees.x
+	if(input_cam_dir.y<-0.2 and cam_rotation_x<60):
+		player_camera.rotation_degrees+=Vector3(3,0,0)
+		if cam_rotation_x<0:
+			player_camera.position-=Vector3(0,15*delta,-12*delta)
 		else:
-			animation_player.play("Rogue/Idle_B")
-#
+			player_camera.position+=Vector3(0,-10*delta,-10*delta)
+		
+	elif(input_cam_dir.y>0.2 and cam_rotation_x>-90):
+		player_camera.rotation_degrees-=Vector3(3,0,0)
+		if(cam_rotation_x<0):
+			player_camera.position+=Vector3(0,15*delta,-12*delta)
+		else:
+			player_camera.position-=Vector3(0,-10*delta,-10*delta)
+	if(input_cam_dir.x<-0.2):
+		rotation_degrees+=Vector3(0,3,0)
+	elif(input_cam_dir.x>0.2):
+		rotation_degrees-=Vector3(0,3,0)

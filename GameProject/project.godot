@@ -144,7 +144,7 @@ right_stick_left={
 [physics]
 
 3d/physics_engine="Jolt Physics"
-3d/default_gravity=20.0
+3d/default_gravity=32.0
 
 [rendering]
 
