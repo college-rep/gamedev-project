@@ -16,7 +16,8 @@ func _ready() -> void:
 		start_shooting_loop()
 
 func _physics_process(delta: float) -> void:
-	pass
+	if(mode==1 and target!=null):
+		look_at(target.global_position)
 
 func start_shooting_loop(body:Node3D=null)->void:
 	while(active):
@@ -40,7 +41,7 @@ func shoot()->void:
 	projectile.get_child(0).disabled=false
 
 func shoot_at(body:Node3D)->void:
-	look_at(body.global_position)
+	#look_at(body.global_position)
 	shoot()
 func start()->void:
 	pass

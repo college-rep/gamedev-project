@@ -9,6 +9,7 @@ extends Node3D
 @onready var collision_shape=$MovingPlatform/CollisionShape3D
 
 @onready var is_disappearing=false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void: 
 	current_animation=animation_list[animation_index]
@@ -24,6 +25,8 @@ func disappear():
 	respawn_timer.start(3)
 	await respawn_timer.timeout
 	print("reappear")
+	animation_player.seek(0.0, true)
+	animation_player.pause()
 	collision_shape.disabled=false
 	self.visible=true
 	is_disappearing=false

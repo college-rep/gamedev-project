@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal died
 signal damaged(amount:float)
+signal healed(amount:float)
 signal power_up
 
 const SPEED = 12.0
@@ -13,14 +14,20 @@ const MAX_HEALTH=100
 @onready var player_camera=get_node("Camera3D")
 @onready var animation_player=$Rogue_Hooded/Rig_Medium/AnimationPlayer
 
+@onready var mouse_position=get_viewport().get_mouse_position()
+var _mouse_delta := Vector2.ZERO
+var _mouse_delta_relative := Vector2.ZERO
+var mouse_sensitivity:float=0.016
 var coyote_timer:=COYOTE_TIME
 var health:float=MAX_HEALTH
 var direction=Vector3.ZERO
 
 
 func _ready() -> void:
-	pass
-
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	print("hello")
+	#print(Input.mouse_mode)
+	
 func _physics_process(delta: float) -> void:
 	if(health==0):
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -28,6 +35,7 @@ func _physics_process(delta: float) -> void:
 		return
 	handle_movement(delta)
 	handle_animation()
+	#print(_mouse_delta_relative)
 func take_damage(amount)->void:
 	if((health-amount)<=0):
 		health=0
@@ -35,8 +43,11 @@ func take_damage(amount)->void:
 		animation_player.play("Rogue/Death_A")
 	else:
 		health-=amount
+		if(amount<0):
+			pass
+		else:
+			animation_player.play("Rogue/Hit_B")
 		damaged.emit(amount)
-		animation_player.play("Rogue/Hit_B")
 
 func handle_movement(delta: float)->void:
 	if is_on_floor():
@@ -93,3 +104,27 @@ func handle_rotation(delta: float)->void:
 		rotation_degrees+=Vector3(0,3,0)
 	elif(input_cam_dir.x>0.2):
 		rotation_degrees-=Vector3(0,3,0)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_mouse_delta += event.relative
+		_mouse_delta_relative = event.relative
+		var input_cam_dir :Vector2= event.relative
+		var cam_rotation_x=player_camera.rotation_degrees.x
+		if(input_cam_dir.y<-0.2 and cam_rotation_x<60):
+			player_camera.rotation_degrees+=Vector3(3,0,0)
+			if cam_rotation_x<0:
+				player_camera.position-=Vector3(0,15*mouse_sensitivity,-12*mouse_sensitivity)
+			else:
+				player_camera.position+=Vector3(0,-10*mouse_sensitivity,-10*mouse_sensitivity)
+			
+		elif(input_cam_dir.y>0.2 and cam_rotation_x>-90):
+			player_camera.rotation_degrees-=Vector3(3,0,0)
+			if(cam_rotation_x<0):
+				player_camera.position+=Vector3(0,15*mouse_sensitivity,-12*mouse_sensitivity)
+			else:
+				player_camera.position-=Vector3(0,-10*mouse_sensitivity,-10*mouse_sensitivity)
+		if(input_cam_dir.x<-0.2):
+			rotation_degrees+=Vector3(0,3,0)
+		elif(input_cam_dir.x>0.2):
+			rotation_degrees-=Vector3(0,3,0)

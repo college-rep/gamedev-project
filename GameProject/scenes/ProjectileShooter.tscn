@@ -6,7 +6,9 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qb8md"]
 albedo_color = Color(1, 0, 1, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jyhfb"]
+[sub_resource type="BoxMesh" id="BoxMesh_fxguu"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jyhfb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
 
@@ -18,8 +20,12 @@ projectile_scene = ExtResource("2_fxguu")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1276520664]
 material_override = SubResource("StandardMaterial3D_qb8md")
-mesh = SubResource("BoxMesh_jyhfb")
+mesh = SubResource("BoxMesh_fxguu")
 metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/MeshInstance3D" unique_id=566977177]
+transform = Transform3D(0.5, 0, 0, 0, -6.5567085e-09, -0.5, 0, 0.15, -2.1855694e-08, 0, 5.041392e-08, -0.5478301)
+mesh = SubResource("CylinderMesh_jyhfb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2033066992]
 shape = SubResource("BoxShape3D_jyhfb")

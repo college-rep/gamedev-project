@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://d1hlow3ktbgjd" path="res://scripts/game_manager.gd" id="1_udu3i"]
 [ext_resource type="PackedScene" uid="uid://ilnt3r8h2qw7" path="res://scenes/player.tscn" id="3_jdad8"]
+[ext_resource type="PackedScene" uid="uid://cnufhidj1omtd" path="res://scenes/Menu.tscn" id="3_k4jhu"]
 [ext_resource type="PackedScene" uid="uid://mdbwhs8vy0d0" path="res://scenes/ProjectileShooter.tscn" id="3_q8mjp"]
 [ext_resource type="PackedScene" uid="uid://c6w6j5ukrvil5" path="res://scenes/MovingPlatform.tscn" id="3_ternb"]
 [ext_resource type="PackedScene" uid="uid://d3clcr3cga85l" path="res://scenes/ModularPlatform.tscn" id="4_jdad8"]
 [ext_resource type="PackedScene" uid="uid://dgfe4ehebufqm" path="res://scenes/enemy_arrow.tscn" id="4_oo155"]
+[ext_resource type="PackedScene" uid="uid://doxchibl8iipr" path="res://scenes/HealthPack.tscn" id="5_jdad8"]
 [ext_resource type="PackedScene" uid="uid://csr8cjnmbpnei" path="res://scenes/DeathZone.tscn" id="5_q8mjp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g6lxj"]
@@ -19,7 +21,7 @@ sky_material = SubResource("ProceduralSkyMaterial_g6lxj")
 background_mode = 2
 sky = SubResource("Sky_l1cpo")
 
-[node name="GameManager" type="Control" unique_id=127075380]
+[node name="GameManager" type="Control" unique_id=127075380 groups=["enemy_projectile"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +30,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_udu3i")
 arrow_scene = ExtResource("4_oo155")
+
+[node name="Menu" parent="." unique_id=974782664 instance=ExtResource("3_k4jhu")]
+layout_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2043239744]
 environment = SubResource("Environment_2mxnn")
@@ -52,6 +57,9 @@ mode = 1
 [node name="ProjectileShooter2" parent="TestEnvironment" unique_id=1548290506 instance=ExtResource("3_q8mjp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1872306, 0.7941356, -4.7672896)
 interval = 0.5
+
+[node name="HealthPack" parent="TestEnvironment" unique_id=2024357814 instance=ExtResource("5_jdad8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.837243, 1.8032305, -5.41835)
 
 [node name="ProjectileShooter4" parent="TestEnvironment" unique_id=1230401667 instance=ExtResource("3_q8mjp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1872306, 0.7941356, -9.921026)
