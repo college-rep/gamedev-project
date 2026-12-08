@@ -8,7 +8,7 @@ extends Node3D
 @onready var spawn_timer= $SpawnTimer
 
 
-var row_size=10
+var row_size=8
 var type_list:Array[Array]=[
 	[0,0,-1,1,0,0,-1,0,1,0],
 	[0,0,-1,1,0,0,-1,0,1,0],
@@ -37,9 +37,9 @@ func generate():
 			if(type_list[difficulty_index][i]==-1):
 				pass
 			else:
-				platform_nodes.add_child(platform)
 				platform.position.x-=20
 				platform.position.z-=5*(i-row_size/2)
+				platform_nodes.add_child(platform)
 				platform.set_type(type_list[difficulty_index][i])
 				platform.move()
 		spawn_timer.start(1)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dgpecv1p17wlm"
+path="res://.godot/imported/Air Whoosh Push D.wav-98b0151dc42e0923e6051a54cf21b3a2.sample"
+
+[deps]
+
+source_file="res://assets/SFX/Air Whoosh Push D.wav"
+dest_files=["res://.godot/imported/Air Whoosh Push D.wav-98b0151dc42e0923e6051a54cf21b3a2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -62,4 +62,6 @@ mesh = SubResource("SphereMesh_jyhfb")
 libraries/ = SubResource("AnimationLibrary_fn0pu")
 autoplay = &"rotate"
 
+[node name="HealAudio" type="AudioStreamPlayer" parent="." unique_id=1756917395]
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -24,6 +24,8 @@ var coyote_timer:=COYOTE_TIME
 var health:float=MAX_HEALTH
 var direction=Vector3.ZERO
 
+var in_game=false
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -31,7 +33,7 @@ func _ready() -> void:
 	#print(Input.mouse_mode)
 	
 func _physics_process(delta: float) -> void:
-	if(health==0):
+	if(health==0 or not in_game):
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		return

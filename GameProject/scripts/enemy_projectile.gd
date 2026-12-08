@@ -10,6 +10,9 @@ var velocity:Vector3=forward_direction*speed
 
 @onready var original_res:StandardMaterial3D=preload("res://assets/materials/rogue.tres")
 
+@onready var shoot_audio=$ShootAudio
+@onready var hit_audio=$HitAudio
+
 @onready var normal_color=Color.WHITE
 @onready var ice_color=Color.BLUE
 @onready var fire_color=Color(1.0, 0.4, 0.0, 0.5)
@@ -29,6 +32,7 @@ func update_velocity(projectile_speed:int=speed)->void:
 func _on_body_entered(body: Node3D) -> void:
 	if body.name=="CharacterBody3D":
 		body.take_damage(damage)
+		hit_audio.play()
 		#body.apply_effect(effect)
 	queue_free()
 

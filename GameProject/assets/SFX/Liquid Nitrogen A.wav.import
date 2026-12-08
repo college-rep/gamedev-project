@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c4jb3lyejqkws"
+path="res://.godot/imported/Liquid Nitrogen A.wav-8557aaaa0a583dd525f214c0b35fee25.sample"
+
+[deps]
+
+source_file="res://assets/SFX/Liquid Nitrogen A.wav"
+dest_files=["res://.godot/imported/Liquid Nitrogen A.wav-8557aaaa0a583dd525f214c0b35fee25.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

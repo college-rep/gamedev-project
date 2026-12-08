@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cnufhidj1omtd"]
 
+[ext_resource type="Script" uid="uid://c46bptgurlue3" path="res://scripts/menu.gd" id="1_xdvgc"]
+[ext_resource type="AudioStream" uid="uid://d0edwiav0yhf2" path="res://assets/SFX/menu_sfx/ui-accept.wav" id="2_upctu"]
+
 [node name="Menu" type="Control" unique_id=974782664]
 propagate_maximum_size = true
 layout_mode = 3
@@ -10,8 +13,10 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_xdvgc")
 
 [node name="DeathMenu" type="Control" parent="." unique_id=444346394]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -59,12 +64,15 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="RestartButton" type="Button" parent="StartMenu/VBoxContainer" unique_id=475612266]
+[node name="StartButton" type="Button" parent="StartMenu/VBoxContainer" unique_id=475612266]
 custom_minimum_size = Vector2(-1, -1)
 layout_mode = 2
-text = "New Game"
+text = "Start Game"
 
 [node name="OtherButton" type="Button" parent="StartMenu/VBoxContainer" unique_id=1056350988]
 custom_minimum_size = Vector2(-1, -1)
 layout_mode = 2
 text = "New Game"
+
+[node name="AcceptAudio" type="AudioStreamPlayer" parent="." unique_id=1712919972]
+stream = ExtResource("2_upctu")

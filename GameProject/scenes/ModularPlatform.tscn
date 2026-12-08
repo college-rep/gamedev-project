@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d3clcr3cga85l"]
 
 [ext_resource type="Script" uid="uid://huolaas8y4p8" path="res://scripts/modular_platform.gd" id="1_p0r2d"]
+[ext_resource type="AudioStream" uid="uid://bxq834yx275du" path="res://assets/SFX/burn_sound.wav" id="2_qssum"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jyhfb"]
 
@@ -173,5 +174,9 @@ shape = SubResource("BoxShape3D_evfwu")
 libraries/ = SubResource("AnimationLibrary_1tdcd")
 
 [node name="RespawnTimer" type="Timer" parent="." unique_id=1597663931]
+
+[node name="BurnAudio" type="AudioStreamPlayer" parent="." unique_id=605468838]
+stream = ExtResource("2_qssum")
+bus = &"SFX"
 
 [connection signal="body_entered" from="MovingPlatform/Area3D" to="." method="_on_area_3d_body_entered"]
