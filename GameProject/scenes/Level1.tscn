@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bgvefc1qpxbpb"]
+
+[ext_resource type="PackedScene" uid="uid://d3clcr3cga85l" path="res://scenes/ModularPlatform.tscn" id="1_6ovph"]
+[ext_resource type="Script" uid="uid://bwx0ovsmdkmup" path="res://scripts/level_1.gd" id="1_bwv4p"]
+
+[node name="Level1" type="Node3D" unique_id=550080388]
+script = ExtResource("1_bwv4p")
+projectile_scene = ExtResource("1_6ovph")
+
+[node name="StartingPlatforms" type="Node3D" parent="." unique_id=941918302]
+
+[node name="ModularPlatform" parent="StartingPlatforms" unique_id=1457987421 instance=ExtResource("1_6ovph")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+animation_index = 1
+platform_type = 1
+
+[node name="ModularPlatform2" parent="StartingPlatforms" unique_id=1234103976 instance=ExtResource("1_6ovph")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+animation_index = 1
+platform_type = 1
+
+[node name="ModularPlatform3" parent="StartingPlatforms" unique_id=812448221 instance=ExtResource("1_6ovph")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+animation_index = 1
+platform_type = 1
+
+[node name="DifficultyTimer" type="Timer" parent="." unique_id=1498838416]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=591604724]
+
+[node name="PlatformNodes" type="Node3D" parent="." unique_id=801688050]

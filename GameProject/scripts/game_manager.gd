@@ -18,6 +18,7 @@ func _ready() -> void:
 	summon_air_projectile(player,2,1,3)
 	#test_function()
 	health_label.text=str(player.health)
+	$TestEnvironment.queue_free()
 
 
 func _physics_process(delta: float) -> void:
@@ -34,7 +35,9 @@ func _on_player_died()->void:
 	timer2.start(0.8)
 	health_label.text=str(int(player.health))
 	await timer.timeout
-	get_tree().quit()
+	#get_tree().quit()
+	get_tree().reload_current_scene()
+	player.position=Vector3(0,6,0)
 func _on_player_damaged(amount:float)->void:
 	print(str(amount) + "damage taken")
 	health_label.text=str(int(player.health))

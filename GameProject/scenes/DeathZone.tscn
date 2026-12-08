@@ -5,7 +5,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orcw8"]
-albedo_color = Color(1, 0, 0, 1)
+albedo_color = Color(0.19607843, 0, 0, 0.39215687)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jyhfb"]
 

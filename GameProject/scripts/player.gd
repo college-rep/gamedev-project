@@ -15,6 +15,8 @@ const MAX_HEALTH=100
 @onready var animation_player=$Rogue_Hooded/Rig_Medium/AnimationPlayer
 
 @onready var mouse_position=get_viewport().get_mouse_position()
+@onready var hit_audio = $HitAudio
+
 var _mouse_delta := Vector2.ZERO
 var _mouse_delta_relative := Vector2.ZERO
 var mouse_sensitivity:float=0.016
@@ -41,13 +43,18 @@ func take_damage(amount)->void:
 		health=0
 		died.emit()
 		animation_player.play("Rogue/Death_A")
-	else:
+	elif((health-amount)>MAX_HEALTH):
+		health=MAX_HEALTH
+	elif(amount>0):
 		health-=amount
-		if(amount<0):
-			pass
-		else:
-			animation_player.play("Rogue/Hit_B")
-		damaged.emit(amount)
+		animation_player.play("Rogue/Hit_B")
+		if(not hit_audio.playing):
+			hit_audio.play()
+			
+	else:
+		#put the heal animation
+		pass
+	damaged.emit(amount)
 
 func handle_movement(delta: float)->void:
 	if is_on_floor():

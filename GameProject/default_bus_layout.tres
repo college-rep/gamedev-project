@@ -1,9 +1,23 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://7dbno3h8q4f0"]
 
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_j3pel"]
+resource_name = "Limiter"
+ceiling_db = -1.0
+threshold_db = -3.0
+
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_g28q7"]
+resource_name = "Limiter"
+ceiling_db = -1.0
+threshold_db = -4.0
+
 [resource]
+bus/0/effect/0/effect = SubResource("AudioEffectLimiter_j3pel")
+bus/0/effect/0/enabled = true
 bus/1/name = &"SFX"
 bus/1/solo = false
 bus/1/mute = false
 bus/1/bypass_fx = false
-bus/1/volume_db = 0.0
+bus/1/volume_db = -5.136961
 bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectLimiter_g28q7")
+bus/1/effect/0/enabled = true

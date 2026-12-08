@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://huolaas8y4p8" path="res://scripts/modular_platform.gd" id="1_p0r2d"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8mjp"]
-resource_local_to_scene = true
-albedo_color = Color(0, 1, 0, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_jyhfb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qssum"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
 
@@ -36,6 +36,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(0, 1, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D:surface_material_override/0:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_ms375"]
@@ -83,6 +95,35 @@ tracks/1/keys = {
 "values": [Color(0, 1, 0, 1), Color(1, 0, 0, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_5xopu"]
+resource_name = "vanish_2"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"disappear2"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:surface_material_override/0:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 1, 1), Color(0.5882353, 0, 0, 0.39215687)]
+}
+
 [sub_resource type="Animation" id="Animation_1tdcd"]
 resource_name = "vertical_movement"
 length = 2.0
@@ -104,6 +145,7 @@ _data = {
 &"RESET": SubResource("Animation_cbp6d"),
 &"horizontal_movement": SubResource("Animation_ms375"),
 &"vanish": SubResource("Animation_p0r2d"),
+&"vanish_2": SubResource("Animation_5xopu"),
 &"vertical_movement": SubResource("Animation_1tdcd")
 }
 
@@ -114,8 +156,8 @@ script = ExtResource("1_p0r2d")
 transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MovingPlatform" unique_id=2128100444]
-material_override = SubResource("StandardMaterial3D_q8mjp")
 mesh = SubResource("BoxMesh_jyhfb")
+surface_material_override/0 = SubResource("StandardMaterial3D_qssum")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MovingPlatform" unique_id=493752243]
 shape = SubResource("BoxShape3D_jyhfb")

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ilnt3r8h2qw7"]
 
 [ext_resource type="Script" uid="uid://8ugqshcf6pfo" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://dcip57og65dtg" path="res://assets/SFX/hit_sound.wav" id="2_wnwbv"]
 [ext_resource type="Texture2D" uid="uid://b6mr5lmmmfhis" path="res://assets/textures/Rogue_Hooded_rogue_texture.png" id="2_wqfne"]
 [ext_resource type="Material" uid="uid://dppnqukbql0h4" path="res://assets/materials/rogue.tres" id="3_wnwbv"]
 [ext_resource type="Animation" uid="uid://dfsrrqaldv1ff" path="res://assets/3DAnimations/rig_medium_animations/Death_A.res" id="4_gl8cc"]
@@ -314,6 +315,10 @@ near = 2.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=273790029]
 transform = Transform3D(0.7, 0, 0, 0, 2, 0, 0, 0, 0.7, 0, 0, 0)
 shape = SubResource("BoxShape3D_jyhfb")
+
+[node name="HitAudio" type="AudioStreamPlayer" parent="." unique_id=168059109]
+stream = ExtResource("2_wnwbv")
+bus = &"SFX"
 
 [node name="Rogue_Hooded" type="Node3D" parent="." unique_id=1546527616]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1.0777471, 0)

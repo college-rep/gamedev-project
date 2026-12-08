@@ -2,7 +2,7 @@ extends Area3D
 
 
 enum type{NORMAL,ICE,FIRE}
-var speed=5
+var speed=10
 var forward_direction:Vector3=Vector3.UP
 var damage=30
 var effect=type.NORMAL
@@ -12,7 +12,7 @@ var velocity:Vector3=forward_direction*speed
 
 @onready var normal_color=Color.WHITE
 @onready var ice_color=Color.BLUE
-@onready var fire_color=Color.RED
+@onready var fire_color=Color(1.0, 0.4, 0.0, 0.5)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemy_projectiles")

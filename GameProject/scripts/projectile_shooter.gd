@@ -7,7 +7,7 @@ extends Node3D
 @export var interval:float=2.0
 
 var target:Node3D
-var projectile_velocity=3.0
+var projectile_velocity=10.0
 var forward_direction:Vector3=Vector3.UP
 
 func _ready() -> void:

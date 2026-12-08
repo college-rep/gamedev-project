@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dgfe4ehebufqm" path="res://scenes/enemy_arrow.tscn" id="4_oo155"]
 [ext_resource type="PackedScene" uid="uid://doxchibl8iipr" path="res://scenes/HealthPack.tscn" id="5_jdad8"]
 [ext_resource type="PackedScene" uid="uid://csr8cjnmbpnei" path="res://scenes/DeathZone.tscn" id="5_q8mjp"]
+[ext_resource type="PackedScene" uid="uid://bgvefc1qpxbpb" path="res://scenes/Level1.tscn" id="9_frtjd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g6lxj"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -21,7 +22,7 @@ sky_material = SubResource("ProceduralSkyMaterial_g6lxj")
 background_mode = 2
 sky = SubResource("Sky_l1cpo")
 
-[node name="GameManager" type="Control" unique_id=127075380 groups=["enemy_projectile"]]
+[node name="GameManager" type="Control" unique_id=127075380]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +44,7 @@ shadow_enabled = true
 
 [node name="CharacterBody3D" parent="." unique_id=1531953430 instance=ExtResource("3_jdad8")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9280028, 1.1112113, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.18389559, 6.07, 0)
 
 [node name="TestEnvironment" type="Node3D" parent="." unique_id=1216730294]
 
@@ -72,19 +73,7 @@ interval = 3.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7998233, 0.7941356, -23.6794)
 mode = 1
 
-[node name="MovingPlatform" parent="TestEnvironment" unique_id=197187835 instance=ExtResource("3_ternb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4933777, 0, 0)
-
-[node name="MovingPlatform5" parent="TestEnvironment" unique_id=1765327058 instance=ExtResource("3_ternb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1151648, 0, -14.629088)
-
-[node name="MovingPlatform4" parent="TestEnvironment" unique_id=640932283 instance=ExtResource("3_ternb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4933777, 0, -5.7485437)
-
 [node name="MovingPlatform2" parent="TestEnvironment" unique_id=309369332 instance=ExtResource("3_ternb")]
-
-[node name="MovingPlatform3" parent="TestEnvironment" unique_id=1439685291 instance=ExtResource("3_ternb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.278)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="TestEnvironment" unique_id=861940758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -1.459)
@@ -106,9 +95,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4442434, -1, -19.272224)
 use_collision = true
 size = Vector3(5, 1, 10)
 
-[node name="Area3D" parent="TestEnvironment" unique_id=40697010 instance=ExtResource("5_q8mjp")]
-transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, -13.650327, 0)
-
 [node name="PlatformNodes" type="Node3D" parent="TestEnvironment" unique_id=1774640866]
 
 [node name="ModularPlatform" parent="TestEnvironment/PlatformNodes" unique_id=1457987421 instance=ExtResource("4_jdad8")]
@@ -118,7 +104,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9053297, 0, -20.101643)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9053297, 0, -26.756142)
 
 [node name="ModularPlatform4" parent="TestEnvironment/PlatformNodes" unique_id=1796083891 instance=ExtResource("4_jdad8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1532993, 0, -11.238644)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.405001, 0, -11.238644)
 
 [node name="ModularPlatform3" parent="TestEnvironment/PlatformNodes" unique_id=2099619234 instance=ExtResource("4_jdad8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9053297, 0, -33.23642)
@@ -134,4 +120,7 @@ text = "0"
 
 [node name="Timer2" type="Timer" parent="." unique_id=135644714]
 
-[node name="LevelNode" type="Node3D" parent="." unique_id=1163599490]
+[node name="Level1" parent="." unique_id=550080388 instance=ExtResource("9_frtjd")]
+
+[node name="Area3D" parent="." unique_id=40697010 instance=ExtResource("5_q8mjp")]
+transform = Transform3D(200, 0, 0, 0, 1, 0, 0, 0, 200, 0, -13.650327, 0)
