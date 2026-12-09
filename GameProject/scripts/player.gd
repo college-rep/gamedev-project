@@ -74,7 +74,7 @@ func take_damage(amount)->void:
 		if(not hit_audio.playing):
 			hit_audio.play()
 		start_hit_counter()
-	else:
+	elif(amount<0):
 		#put the heal animation
 		health-=amount
 		damaged.emit(amount)
@@ -178,13 +178,16 @@ func apply_effect(effect:int=0,time:float=3):
 			apply_burn(time)
 
 func apply_slow(time:float=3)->void:
-	current_effect=effect_type.SLOW
-	SPEED=SPEED*0.5
-	character_texture.albedo_color=Color(0.0, 0.0, 1.0, 1.0)
-	slow_timer.start(time)
-	await slow_timer.timeout
-	SPEED=ORIGINAL_SPEED
-	character_texture.albedo_color=Color(1.0, 1.0, 1.0, 1.0)
+	if(not slow_timer.is_stopped()):
+		slow_timer.start(time)
+	else:
+		current_effect=effect_type.SLOW
+		SPEED=SPEED*0.5
+		character_texture.albedo_color=Color(0.0, 0.0, 1.0, 1.0)
+		slow_timer.start(time)
+		await slow_timer.timeout
+		SPEED=ORIGINAL_SPEED
+		character_texture.albedo_color=Color(1.0, 1.0, 1.0, 1.0)
 
 func apply_burn(time:float=5):
 	if(current_effect==effect_type.SLOW):

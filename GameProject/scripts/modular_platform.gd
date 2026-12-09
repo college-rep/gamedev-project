@@ -24,12 +24,15 @@ preload("res://assets/textures/Water.png")]
 
 @onready var is_disappearing=false
 @onready var is_moving=false
-@onready var is_healing=false
+@onready var player_is_on=false
 @onready var movement_speed=5.0
 
+@onready var target:CharacterBody3D
 enum Type { NORMAL, VANISH, FIRE,ICE,HEAL}
 const FIRE_DAMAGE=5
 const HEAL_AMOUNT=1
+
+
 
 @onready var color_type_list:Array[Color]=[Color("00c800"),Color.BLUE,Color.RED,Color.ANTIQUE_WHITE]
 @export var platform_type=Type.NORMAL
@@ -60,6 +63,8 @@ func disappear():
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if(body.name=="CharacterBody3D"):
+		player_is_on=true
+		target=body
 		match platform_type:
 			Type.NORMAL:
 				pass
@@ -72,15 +77,15 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 				burn_audio.play()
 				body.take_damage(FIRE_DAMAGE)
 				body.apply_effect(2,3.0)
+				start_burn_loop()
 			Type.ICE:
 				freeze_audio.play()
+				start_freeze_loop()
 				body.apply_effect(1,3.0)
 			Type.HEAL:
-				if(not is_healing):
-					is_healing=true
-					body.apply_effect(0,3.0)
-					body.take_damage(-HEAL_AMOUNT)
-					start_healing_loop(body)
+				body.apply_effect(0,3.0)
+				body.take_damage(-HEAL_AMOUNT)
+				start_healing_loop(body)
 func move():
 	is_moving=true
 func stop():
@@ -109,10 +114,22 @@ func set_type(type:int=0)->void:
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if(body.name=="CharacterBody3D"):
-		is_healing=false
+		player_is_on=false
 func start_healing_loop(body: Node3D)->void:
-	while(is_healing):
+	while(player_is_on):
 		heal_timer.start(0.1)
 		await heal_timer.timeout
-		body.take_damage(-HEAL_AMOUNT)	
-		
+		body.take_damage(-HEAL_AMOUNT)
+
+func start_freeze_loop()->void:
+	while(player_is_on):
+		heal_timer.start(0.5)
+		await heal_timer.timeout
+		target.apply_effect(1,3.0)
+
+func start_burn_loop()->void:
+	while(player_is_on):
+		heal_timer.start(0.5)
+		await heal_timer.timeout
+		target.take_damage(FIRE_DAMAGE)
+	

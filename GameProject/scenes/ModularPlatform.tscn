@@ -187,5 +187,7 @@ stream = ExtResource("4_5xopu")
 
 [node name="HealTimer" type="Timer" parent="." unique_id=343855320]
 
+[node name="EffectTimer" type="Timer" parent="." unique_id=1691670669]
+
 [connection signal="body_entered" from="MovingPlatform/Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="MovingPlatform/Area3D" to="." method="_on_area_3d_body_exited"]

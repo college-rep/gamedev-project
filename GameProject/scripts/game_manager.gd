@@ -116,6 +116,7 @@ func _on_game_started()->void:
 	player.is_dead=false
 	player.position=Vector3(0,6,0)
 	player.velocity=Vector3.ZERO
+	player.cleanse()
 	level_1.queue_free()
 	var level =level_scene.instantiate()
 	level_1=level
