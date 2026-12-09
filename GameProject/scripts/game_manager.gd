@@ -9,6 +9,9 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 @onready var timer=$Timer
 @onready var timer2=$Timer2
+@onready var main_audio=$AudioNodes/MainAudio
+@onready var menu_audio=$AudioNodes/MenuAudio
+
 
 @onready var level_1=$LevelNode/Level1
 @onready var level_node=$LevelNode
@@ -34,6 +37,14 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	pass
 	#handle_rotation(delta)
+	if(in_menu):
+		main_audio.stop()
+		if(not menu_audio.playing):
+			menu_audio.play()
+	else:
+		menu_audio.stop()
+		if(not main_audio.playing):
+			main_audio.play()
 
 func point_to_player(node:Node3D)->void:
 	node.look_at(%CharacterBody3D.position,Vector3.UP)
@@ -43,6 +54,7 @@ func point_to_player(node:Node3D)->void:
 func _on_player_died()->void:
 	print("player died")
 	if(not player.is_dead):
+		in_menu=true
 		print("oi")
 		player.is_dead=true
 		timer2.start(0.8)
@@ -109,3 +121,4 @@ func _on_game_started()->void:
 	level_1=level
 	level_1.player=player
 	level_node.add_child(level_1)
+	in_menu=false

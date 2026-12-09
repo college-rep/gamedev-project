@@ -181,5 +181,9 @@ stream = ExtResource("2_upctu")
 
 [node name="Timer" type="Timer" parent="." unique_id=1506000327]
 
+[node name="MenuAudio" type="AudioStreamPlayer" parent="." unique_id=1919778879]
+
+[node name="MainAudio" type="AudioStreamPlayer" parent="." unique_id=1272469141]
+
 [connection signal="pressed" from="DeathMenu/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="StartMenu/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

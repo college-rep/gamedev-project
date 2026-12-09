@@ -8,6 +8,8 @@ signal game_started
 @onready var progress_bar=$HUD/HBoxContainer/ProgressBar
 @onready var start_menu=$StartMenu
 @onready var death_menu=$DeathMenu
+@onready var menu_audio=$MenuAudio
+@onready var main_audio=$MainAudio
 
 @onready var score:float=0
 

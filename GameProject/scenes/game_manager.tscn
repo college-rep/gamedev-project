@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://doxchibl8iipr" path="res://scenes/HealthPack.tscn" id="5_jdad8"]
 [ext_resource type="PackedScene" uid="uid://csr8cjnmbpnei" path="res://scenes/DeathZone.tscn" id="5_q8mjp"]
 [ext_resource type="PackedScene" uid="uid://bgvefc1qpxbpb" path="res://scenes/Level1.tscn" id="9_frtjd"]
+[ext_resource type="AudioStream" uid="uid://s6lsujh131na" path="res://assets/music/main_theme.wav" id="11_aonbx"]
+[ext_resource type="AudioStream" uid="uid://bhq12l6om30mb" path="res://assets/music/menu_theme.wav" id="12_lcbjr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g6lxj"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -160,3 +162,11 @@ lifetime = 5.0
 preprocess = 5.0
 process_material = SubResource("ParticleProcessMaterial_aonbx")
 draw_pass_1 = SubResource("QuadMesh_0rse5")
+
+[node name="AudioNodes" type="Node" parent="." unique_id=157975722]
+
+[node name="MainAudio" type="AudioStreamPlayer" parent="AudioNodes" unique_id=1776677465]
+stream = ExtResource("11_aonbx")
+
+[node name="MenuAudio" type="AudioStreamPlayer" parent="AudioNodes" unique_id=1926802045]
+stream = ExtResource("12_lcbjr")
