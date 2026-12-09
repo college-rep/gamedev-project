@@ -11,9 +11,7 @@ var projectile_velocity=10.0
 var forward_direction:Vector3=Vector3.UP
 
 func _ready() -> void:
-	target=%CharacterBody3D
-	if(active):
-		start_shooting_loop()
+	pass
 
 func _physics_process(delta: float) -> void:
 	if(mode==1 and target!=null):
@@ -25,23 +23,24 @@ func start_shooting_loop(body:Node3D=null)->void:
 			shoot()
 		elif(mode==1):
 			if(target==null):
-				print("target is null")
-				shoot()
+				#print("target is null")
+				pass
 			else:
-				shoot_at(target)
+				target=body
+				shoot_at(body)
 		$Timer.start(self.interval)
 		await $Timer.timeout
 func shoot()->void:
 	var projectile=projectile_scene.instantiate()
 	projectile.get_child(0).disabled=true
 	projectile.damage=damage
-	projectile.position=global_position-global_transform.basis.z.normalized()
+	projectile.position=position-global_transform.basis.z.normalized()
 	get_parent().add_child.call_deferred(projectile)
 	projectile.velocity=-global_transform.basis.z.normalized()*projectile_velocity
 	projectile.get_child(0).disabled=false
 
 func shoot_at(body:Node3D)->void:
-	#look_at(body.global_position)
+	look_at(body.global_position)
 	shoot()
 func start()->void:
 	pass

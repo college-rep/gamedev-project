@@ -22,6 +22,38 @@ sky_material = SubResource("ProceduralSkyMaterial_g6lxj")
 background_mode = 2
 sky = SubResource("Sky_l1cpo")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aonbx"]
+emission_shape = 3
+emission_box_extents = Vector3(40, 30, 1)
+spread = 10.0
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.59999996
+scale_max = 2.0
+
+[sub_resource type="Gradient" id="Gradient_0rse5"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0rse5"]
+gradient = SubResource("Gradient_0rse5")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aonbx"]
+transparency = 1
+blend_mode = 3
+albedo_color = Color(1, 1, 1, 0.5882353)
+albedo_texture = SubResource("GradientTexture2D_0rse5")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_0rse5"]
+material = SubResource("StandardMaterial3D_aonbx")
+size = Vector2(4, 4)
+
 [node name="GameManager" type="Control" unique_id=127075380]
 layout_mode = 3
 anchors_preset = 15
@@ -31,9 +63,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_udu3i")
 arrow_scene = ExtResource("4_oo155")
-
-[node name="Menu" parent="." unique_id=974782664 instance=ExtResource("3_k4jhu")]
-layout_mode = 1
+level_scene = ExtResource("9_frtjd")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2043239744]
 environment = SubResource("Environment_2mxnn")
@@ -111,16 +141,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9053297, 0, -33.23642)
 
 [node name="Timer" type="Timer" parent="." unique_id=1117983208]
 
-[node name="Label" type="Label" parent="." unique_id=2142228372]
-layout_mode = 0
-offset_right = 128.0
-offset_bottom = 64.0
-theme_override_font_sizes/font_size = 64
-text = "0"
-
 [node name="Timer2" type="Timer" parent="." unique_id=135644714]
-
-[node name="Level1" parent="." unique_id=550080388 instance=ExtResource("9_frtjd")]
 
 [node name="Area3D" parent="." unique_id=40697010 instance=ExtResource("5_q8mjp")]
 transform = Transform3D(200, 0, 0, 0, 1, 0, 0, 0, 200, 0, -13.650327, 0)
+
+[node name="Menu" parent="." unique_id=974782664 instance=ExtResource("3_k4jhu")]
+layout_mode = 1
+
+[node name="LevelNode" type="Node3D" parent="." unique_id=1593552990]
+
+[node name="Level1" parent="LevelNode" unique_id=550080388 instance=ExtResource("9_frtjd")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1179913534]
+transform = Transform3D(1, 0, 0, 0, 0.011119425, 0.99993825, 0, -0.99993825, 0.011119425, 0, -12.462843, 0)
+amount = 512
+lifetime = 5.0
+preprocess = 5.0
+process_material = SubResource("ParticleProcessMaterial_aonbx")
+draw_pass_1 = SubResource("QuadMesh_0rse5")

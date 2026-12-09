@@ -2,6 +2,7 @@ extends Control
 
 
 @export var arrow_scene: PackedScene
+@export var level_scene: PackedScene
 
 @onready var player = %CharacterBody3D
 @onready var player_camera=player.get_node("Camera3D")
@@ -9,16 +10,25 @@ extends Control
 @onready var timer=$Timer
 @onready var timer2=$Timer2
 
-@onready var health_label=$Label
+@onready var level_1=$LevelNode/Level1
+@onready var level_node=$LevelNode
+
+@onready var menu=$Menu
 
 var game_over=false
+var in_menu=true
 func _ready() -> void:
 	player.died.connect(_on_player_died)
 	player.damaged.connect(_on_player_damaged)
-	summon_air_projectile(player,2,1,3)
+	menu.game_started.connect(_on_game_started)
+	player.died.connect(menu._on_player_died)
+	#summon_air_projectile(player,2,1,3)
 	#test_function()
-	health_label.text=str(player.health)
 	$TestEnvironment.queue_free()
+	level_1.player=player
+	menu.health=player.health
+	level_1.process_mode = Node.PROCESS_MODE_DISABLED
+	player.process_mode = Node.PROCESS_MODE_DISABLED
 
 
 func _physics_process(delta: float) -> void:
@@ -32,15 +42,21 @@ func point_to_player(node:Node3D)->void:
 
 func _on_player_died()->void:
 	print("player died")
-	timer2.start(0.8)
-	health_label.text=str(int(player.health))
-	await timer.timeout
-	#get_tree().quit()
-	get_tree().reload_current_scene()
-	player.position=Vector3(0,6,0)
+	if(not player.is_dead):
+		print("oi")
+		player.is_dead=true
+		timer2.start(0.8)
+		menu.health=int(player.health)
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		level_1.process_mode = Node.PROCESS_MODE_DISABLED
+		player.position=Vector3(0,6,0)
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+		await timer.timeout
+		
 func _on_player_damaged(amount:float)->void:
 	print(str(amount) + "damage taken")
-	health_label.text=str(int(player.health))
+	menu.health=int(player.health)
+	menu.health=player.health
 
 func summon_air_projectile(body:Node3D,height:float,cell_size:int,grid_size:int=4)->void:
 	var projectile=arrow_scene.instantiate()
@@ -78,3 +94,18 @@ func handle_rotation(delta: float)->void:
 			player_camera.position+=Vector3(0,15*delta,-12*delta)
 		else:
 			player_camera.position-=Vector3(0,-10*delta,-10*delta)
+
+func _on_game_started()->void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	level_1.process_mode = Node.PROCESS_MODE_INHERIT
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	player.health=player.MAX_HEALTH
+	player.damaged.emit(10)
+	player.is_dead=false
+	player.position=Vector3(0,6,0)
+	player.velocity=Vector3.ZERO
+	level_1.queue_free()
+	var level =level_scene.instantiate()
+	level_1=level
+	level_1.player=player
+	level_node.add_child(level_1)

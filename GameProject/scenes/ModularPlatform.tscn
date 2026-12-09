@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://d3clcr3cga85l"]
 
 [ext_resource type="Script" uid="uid://huolaas8y4p8" path="res://scripts/modular_platform.gd" id="1_p0r2d"]
+[ext_resource type="Texture2D" uid="uid://bq0ydan15pfvh" path="res://assets/textures/ground2.png" id="2_lwgod"]
 [ext_resource type="AudioStream" uid="uid://bxq834yx275du" path="res://assets/SFX/burn_sound.wav" id="2_qssum"]
+[ext_resource type="AudioStream" uid="uid://b7cxv0otjedbe" path="res://assets/SFX/freeze_sound.wav" id="4_5xopu"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jyhfb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qssum"]
 resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("2_lwgod")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
 
@@ -48,7 +50,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 0, 0, 1)]
+"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_ms375"]
@@ -122,7 +124,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 1, 1), Color(0.5882353, 0, 0, 0.39215687)]
+"values": [Color(1, 1, 1, 1), Color(0.012617188, 0.012617188, 0.012617188, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_1tdcd"]
@@ -151,10 +153,11 @@ _data = {
 }
 
 [node name="ModularPlatform" type="Node3D" unique_id=1457987421]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("1_p0r2d")
 
 [node name="MovingPlatform" type="AnimatableBody3D" parent="." unique_id=1631355885]
-transform = Transform3D(2, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MovingPlatform" unique_id=2128100444]
 mesh = SubResource("BoxMesh_jyhfb")
@@ -179,4 +182,10 @@ libraries/ = SubResource("AnimationLibrary_1tdcd")
 stream = ExtResource("2_qssum")
 bus = &"SFX"
 
+[node name="FreezeAudio" type="AudioStreamPlayer" parent="." unique_id=943076141]
+stream = ExtResource("4_5xopu")
+
+[node name="HealTimer" type="Timer" parent="." unique_id=343855320]
+
 [connection signal="body_entered" from="MovingPlatform/Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="MovingPlatform/Area3D" to="." method="_on_area_3d_body_exited"]

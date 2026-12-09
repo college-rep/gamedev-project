@@ -10,12 +10,14 @@ const JUMP_VELOCITY = 15
 const FALL_MULTIPLIER=1.0
 const COYOTE_TIME := 0.15
 const MAX_HEALTH=100
-#
+
+@export var health_scene:PackedScene
 @onready var player_camera=get_node("Camera3D")
 @onready var animation_player=$Rogue_Hooded/Rig_Medium/AnimationPlayer
 
 @onready var mouse_position=get_viewport().get_mouse_position()
 @onready var hit_audio = $HitAudio
+@onready var jump_audio = $JumpAudio
 
 var _mouse_delta := Vector2.ZERO
 var _mouse_delta_relative := Vector2.ZERO
@@ -24,11 +26,11 @@ var coyote_timer:=COYOTE_TIME
 var health:float=MAX_HEALTH
 var direction=Vector3.ZERO
 
-var in_game=false
-
+var in_game=true
+var is_dead=false
+var is_being_hit=false
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("hello")
 	#print(Input.mouse_mode)
 	
@@ -41,22 +43,32 @@ func _physics_process(delta: float) -> void:
 	handle_animation()
 	#print(_mouse_delta_relative)
 func take_damage(amount)->void:
-	if((health-amount)<=0):
+	var health_effect=health_scene.instantiate()
+	add_child(health_effect)
+	if((health-amount)<=0 and not is_being_hit):
 		health=0
-		died.emit()
 		animation_player.play("Rogue/Death_A")
+		damaged.emit(amount)
+		health_effect.start(-amount)
+		died.emit()
 	elif((health-amount)>MAX_HEALTH):
 		health=MAX_HEALTH
-	elif(amount>0):
+		health_effect.queue_free()
+		damaged.emit(amount)
+	elif(amount>0 and not is_being_hit):
+		is_being_hit=true
 		health-=amount
 		animation_player.play("Rogue/Hit_B")
+		health_effect.start(-amount)
+		damaged.emit(amount)
 		if(not hit_audio.playing):
 			hit_audio.play()
-			
+		start_hit_counter()
 	else:
 		#put the heal animation
-		pass
-	damaged.emit(amount)
+		health-=amount
+		damaged.emit(amount)
+		health_effect.start(-amount)
 
 func handle_movement(delta: float)->void:
 	if is_on_floor():
@@ -68,6 +80,7 @@ func handle_movement(delta: float)->void:
 	if Input.is_action_just_pressed("a") and coyote_timer>0.0:
 		velocity.y = JUMP_VELOCITY
 		animation_player.play("Rogue/Jump_Full_Short")
+		jump_audio.play()
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -137,3 +150,9 @@ func _input(event: InputEvent) -> void:
 			rotation_degrees+=Vector3(0,3,0)
 		elif(input_cam_dir.x>0.2):
 			rotation_degrees-=Vector3(0,3,0)
+
+func start_hit_counter()->void:
+	$HitTimer.start(1)
+	await $HitTimer.timeout
+	is_being_hit=false
+	

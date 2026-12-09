@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ilnt3r8h2qw7"]
 
 [ext_resource type="Script" uid="uid://8ugqshcf6pfo" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://bciwnyscq2l2l" path="res://scenes/HealthGainEffect.tscn" id="2_487ah"]
 [ext_resource type="AudioStream" uid="uid://dcip57og65dtg" path="res://assets/SFX/hit_sound.wav" id="2_wnwbv"]
 [ext_resource type="Texture2D" uid="uid://b6mr5lmmmfhis" path="res://assets/textures/Rogue_Hooded_rogue_texture.png" id="2_wqfne"]
 [ext_resource type="Material" uid="uid://dppnqukbql0h4" path="res://assets/materials/rogue.tres" id="3_wnwbv"]
@@ -31,6 +32,7 @@
 [ext_resource type="Animation" uid="uid://bjdrxk80jnj8w" path="res://assets/3DAnimations/rig_medium_animations/Throw.res" id="28_74r1k"]
 [ext_resource type="Animation" uid="uid://mkc62018u7k4" path="res://assets/3DAnimations/rig_medium_animations/Use_Item.res" id="29_8svfe"]
 [ext_resource type="Animation" uid="uid://dy3xinldvm00k" path="res://assets/3DAnimations/rig_medium_animations/Walking_A.res" id="30_2a3c5"]
+[ext_resource type="AudioStream" uid="uid://cmpo426pexdsc" path="res://assets/SFX/jump.wav" id="32_gl8cc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jyhfb"]
 
@@ -307,6 +309,7 @@ _data = {
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1531953430]
 script = ExtResource("1_g2els")
+health_scene = ExtResource("2_487ah")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2102426433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 1, 6)
@@ -539,3 +542,8 @@ surface_material_override/0 = ExtResource("3_wnwbv")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Rogue_Hooded/Rig_Medium" unique_id=2128642073]
 root_node = NodePath("../..")
 libraries/Rogue = SubResource("AnimationLibrary_7vwb3")
+
+[node name="JumpAudio" type="AudioStreamPlayer" parent="." unique_id=742089475]
+stream = ExtResource("32_gl8cc")
+
+[node name="HitTimer" type="Timer" parent="." unique_id=1380717245]

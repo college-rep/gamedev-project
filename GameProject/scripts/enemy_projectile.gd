@@ -2,7 +2,7 @@ extends Area3D
 
 
 enum type{NORMAL,ICE,FIRE}
-var speed=10
+var speed:float=10.0
 var forward_direction:Vector3=Vector3.UP
 var damage=30
 var effect=type.NORMAL
@@ -33,7 +33,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.name=="CharacterBody3D":
 		body.take_damage(damage)
 		hit_audio.play()
-		#body.apply_effect(effect)
+		print("you got hit")
 	queue_free()
 
 func set_effect(effect:int=0):

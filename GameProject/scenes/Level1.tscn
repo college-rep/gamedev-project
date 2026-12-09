@@ -2,34 +2,50 @@
 
 [ext_resource type="PackedScene" uid="uid://d3clcr3cga85l" path="res://scenes/ModularPlatform.tscn" id="1_6ovph"]
 [ext_resource type="Script" uid="uid://bwx0ovsmdkmup" path="res://scripts/level_1.gd" id="1_bwv4p"]
+[ext_resource type="PackedScene" uid="uid://mdbwhs8vy0d0" path="res://scenes/ProjectileShooter.tscn" id="2_dw26h"]
 [ext_resource type="PackedScene" uid="uid://csr8cjnmbpnei" path="res://scenes/DeathZone.tscn" id="3_odhdn"]
 
 [node name="Level1" type="Node3D" unique_id=550080388]
 script = ExtResource("1_bwv4p")
-projectile_scene = ExtResource("1_6ovph")
+platform_scene = ExtResource("1_6ovph")
+shooter_scene = ExtResource("2_dw26h")
 
 [node name="StartingPlatforms" type="Node3D" parent="." unique_id=941918302]
 
 [node name="ModularPlatform" parent="StartingPlatforms" unique_id=1457987421 instance=ExtResource("1_6ovph")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 1, 0)
 animation_index = 1
 platform_type = 1
 
-[node name="ModularPlatform2" parent="StartingPlatforms" unique_id=1234103976 instance=ExtResource("1_6ovph")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+[node name="ModularPlatform2" parent="StartingPlatforms" unique_id=207098253 instance=ExtResource("1_6ovph")]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 2, 0)
 animation_index = 1
 platform_type = 1
 
-[node name="ModularPlatform3" parent="StartingPlatforms" unique_id=812448221 instance=ExtResource("1_6ovph")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+[node name="ModularPlatform3" parent="StartingPlatforms" unique_id=277955708 instance=ExtResource("1_6ovph")]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 3, 0)
 animation_index = 1
 platform_type = 1
+
+[node name="ModularPlatform6" parent="StartingPlatforms" unique_id=597129958 instance=ExtResource("1_6ovph")]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 4, 0)
+animation_index = 1
+platform_type = 1
+
+[node name="ModularPlatform4" parent="StartingPlatforms" unique_id=457130710 instance=ExtResource("1_6ovph")]
+transform = Transform3D(3, 0, 0, 0, 0.2, 0, 0, 0, 3, 0, 3, -5.822056)
+platform_type = 4
+
+[node name="ModularPlatform5" parent="StartingPlatforms" unique_id=663025667 instance=ExtResource("1_6ovph")]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 3, -5.398609, 4.4928837, -6.8338633)
+platform_type = 4
 
 [node name="DifficultyTimer" type="Timer" parent="." unique_id=1498838416]
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=591604724]
 
 [node name="PlatformNodes" type="Node3D" parent="." unique_id=801688050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
 
 [node name="Area3D" parent="." unique_id=40697010 instance=ExtResource("3_odhdn")]
 transform = Transform3D(55, 0, 0, 0, 50, 0, 0, 0, 1, 0, 0, 30)
@@ -42,3 +58,6 @@ transform = Transform3D(1, 0, 0, 0, 20, 0, 0, 0, 58, 30, 12, 0)
 
 [node name="Area3D4" parent="." unique_id=170821117 instance=ExtResource("3_odhdn")]
 transform = Transform3D(1, 0, 0, 0, 10, 0, 0, 0, 50, 35, -2, 0)
+
+[node name="ShooterNodes" type="Node3D" parent="." unique_id=1542180965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3, 25)

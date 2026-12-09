@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cvc887g5tolyn" path="res://scripts/projectile_shooter.gd" id="1_qb8md"]
 [ext_resource type="PackedScene" uid="uid://dgfe4ehebufqm" path="res://scenes/enemy_arrow.tscn" id="2_fxguu"]
+[ext_resource type="Texture2D" uid="uid://dcsdg5jnmjk5n" path="res://assets/textures/Circuit_Albedo.png" id="3_3xjyt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qb8md"]
-albedo_color = Color(1, 0, 1, 1)
+albedo_texture = ExtResource("3_3xjyt")
 
 [sub_resource type="BoxMesh" id="BoxMesh_fxguu"]
 

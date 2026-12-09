@@ -3,22 +3,34 @@ extends Node3D
 @onready var animation_player=$MovingPlatform/AnimationPlayer
 @onready var current_animation="horizontal_movement"
 @onready var platform=$MovingPlatform
-@onready var mesh_material=$MovingPlatform/MeshInstance3D.get_active_material(0)
+@onready var mesh_material:StandardMaterial3D=$MovingPlatform/MeshInstance3D.get_active_material(0)
+
+@onready var texture_list:Array[Texture2D]=[preload("res://assets/textures/ground2.png"),
+preload("res://assets/textures/rock.png"),
+preload("res://assets/textures/magma.png"),
+preload("res://assets/textures/ice.png"),
+preload("res://assets/textures/Water.png")]
 
 @onready var burn_audio=$BurnAudio
+@onready var freeze_audio=$FreezeAudio
 
 @export var animation_index=0
 @onready var animation_list=["horizontal_movement","vertical_movement"]
 
 @onready var respawn_timer = $RespawnTimer
+@onready var heal_timer = $HealTimer
 @onready var collision_shape=$MovingPlatform/CollisionShape3D
 
 
 @onready var is_disappearing=false
 @onready var is_moving=false
+@onready var is_healing=false
 @onready var movement_speed=5.0
 
-enum Type { NORMAL, VANISH, FIRE,ICE }
+enum Type { NORMAL, VANISH, FIRE,ICE,HEAL}
+const FIRE_DAMAGE=5
+const HEAL_AMOUNT=1
+
 @onready var color_type_list:Array[Color]=[Color("00c800"),Color.BLUE,Color.RED,Color.ANTIQUE_WHITE]
 @export var platform_type=Type.NORMAL
 
@@ -48,7 +60,6 @@ func disappear():
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if(body.name=="CharacterBody3D"):
-		print("dead")
 		match platform_type:
 			Type.NORMAL:
 				pass
@@ -59,9 +70,14 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 					await animation_player.animation_finished
 			Type.FIRE:
 				burn_audio.play()
+				body.take_damage(FIRE_DAMAGE)
 			Type.ICE:
-				pass
-	
+				freeze_audio.play()
+			Type.HEAL:
+				if(not is_healing):
+					is_healing=true
+					body.take_damage(-HEAL_AMOUNT)
+					start_healing_loop(body)
 func move():
 	is_moving=true
 func stop():
@@ -74,11 +90,26 @@ func set_type(type:int=0)->void:
 	platform_type=type
 	match platform_type:
 		Type.NORMAL:
-			mesh_material.albedo_color=Color("00c800")
+			pass
 		Type.VANISH:
-			mesh_material.albedo_color=Color.BLUE
+			mesh_material.albedo_color=Color.WHITE
 		Type.FIRE:
-			mesh_material.albedo_color=Color.RED
+			mesh_material.albedo_color=Color.WHITE
 		Type.ICE:
-			mesh_material.albedo_color=Color.ANTIQUE_WHITE
-	mesh_material.albedo_color=color_type_list[platform_type]
+			mesh_material.albedo_color=Color.WHITE
+		Type.HEAL:
+			mesh_material.albedo_color=Color(1,1,1,0)
+	#mesh_material.albedo_color=color_type_list[platform_type]
+	mesh_material.albedo_texture=texture_list[type]
+
+
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	if(body.name=="CharacterBody3D"):
+		is_healing=false
+func start_healing_loop(body: Node3D)->void:
+	while(is_healing):
+		heal_timer.start(0.1)
+		await heal_timer.timeout
+		body.take_damage(-HEAL_AMOUNT)	
+		
