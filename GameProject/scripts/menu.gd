@@ -1,7 +1,7 @@
 extends Control
 
 signal game_started
-@onready var heal_audio=$AcceptAudio
+@onready var accept_audio=$AcceptAudio
 @onready var timer=$Timer
 @onready var score_label=$HUD/ScoreLabel
 @onready var health_label=$HUD/HBoxContainer/HealthLabel
@@ -36,12 +36,14 @@ func _on_restart_button_pressed() -> void:
 	death_menu.hide()
 	score=0
 	start_scoring()
+	accept_audio.play()
 	game_started.emit()
 
 func _on_start_button_pressed() -> void:
 	$ColorRect.hide()
 	start_menu.hide()
 	start_scoring()
+	accept_audio.play()
 	game_started.emit()
 func _on_player_died():
 	$ColorRect.show()
