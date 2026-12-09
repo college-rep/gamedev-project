@@ -5,7 +5,11 @@ signal damaged(amount:float)
 signal healed(amount:float)
 signal power_up
 
-const SPEED = 12.0
+enum effect_type{NORMAL,SLOW,BURN,SHIELD}
+@onready var current_effect=effect_type.NORMAL
+
+const ORIGINAL_SPEED = 12.0
+@onready var SPEED = 12.0
 const JUMP_VELOCITY = 15
 const FALL_MULTIPLIER=1.0
 const COYOTE_TIME := 0.15
@@ -18,6 +22,10 @@ const MAX_HEALTH=100
 @onready var mouse_position=get_viewport().get_mouse_position()
 @onready var hit_audio = $HitAudio
 @onready var jump_audio = $JumpAudio
+@onready var heal_particle =$GPUParticles3D
+@onready var slow_timer = $SlowTimer
+@onready var character_texture:StandardMaterial3D=preload("res://assets/materials/rogue.tres")
+
 
 var _mouse_delta := Vector2.ZERO
 var _mouse_delta_relative := Vector2.ZERO
@@ -54,6 +62,8 @@ func take_damage(amount)->void:
 	elif((health-amount)>MAX_HEALTH):
 		health=MAX_HEALTH
 		health_effect.queue_free()
+		heal_particle.emitting=false
+		heal_particle.emitting=true
 		damaged.emit(amount)
 	elif(amount>0 and not is_being_hit):
 		is_being_hit=true
@@ -69,6 +79,8 @@ func take_damage(amount)->void:
 		health-=amount
 		damaged.emit(amount)
 		health_effect.start(-amount)
+		heal_particle.emitting=false
+		heal_particle.emitting=true
 
 func handle_movement(delta: float)->void:
 	if is_on_floor():
@@ -155,4 +167,35 @@ func start_hit_counter()->void:
 	$HitTimer.start(1)
 	await $HitTimer.timeout
 	is_being_hit=false
-	
+
+func apply_effect(effect:int=0,time:float=3):
+	match effect:
+		effect_type.NORMAL:
+			cleanse()
+		effect_type.SLOW:
+			apply_slow(time)
+		effect_type.BURN:
+			apply_burn(time)
+
+func apply_slow(time:float=3)->void:
+	current_effect=effect_type.SLOW
+	SPEED=SPEED*0.5
+	character_texture.albedo_color=Color(0.0, 0.0, 1.0, 1.0)
+	slow_timer.start(time)
+	await slow_timer.timeout
+	SPEED=ORIGINAL_SPEED
+	character_texture.albedo_color=Color(1.0, 1.0, 1.0, 1.0)
+
+func apply_burn(time:float=5):
+	if(current_effect==effect_type.SLOW):
+		slow_timer.stop()
+		slow_timer.timeout.emit()
+	current_effect=effect_type.BURN
+
+func cleanse():
+	if(current_effect==effect_type.SLOW):
+		slow_timer.stop()
+		slow_timer.timeout.emit()
+	elif(current_effect==effect_type.BURN):
+		pass
+	current_effect=effect_type.NORMAL

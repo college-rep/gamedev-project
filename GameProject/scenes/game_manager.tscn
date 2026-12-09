@@ -157,7 +157,7 @@ layout_mode = 1
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1179913534]
 transform = Transform3D(1, 0, 0, 0, 0.011119425, 0.99993825, 0, -0.99993825, 0.011119425, 0, -12.462843, 0)
-amount = 512
+amount = 2000
 lifetime = 5.0
 preprocess = 5.0
 process_material = SubResource("ParticleProcessMaterial_aonbx")
@@ -167,6 +167,8 @@ draw_pass_1 = SubResource("QuadMesh_0rse5")
 
 [node name="MainAudio" type="AudioStreamPlayer" parent="AudioNodes" unique_id=1776677465]
 stream = ExtResource("11_aonbx")
+bus = &"SFX"
 
 [node name="MenuAudio" type="AudioStreamPlayer" parent="AudioNodes" unique_id=1926802045]
 stream = ExtResource("12_lcbjr")
+bus = &"SFX"

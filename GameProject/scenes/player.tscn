@@ -307,6 +307,35 @@ _data = {
 &"Walking_A": ExtResource("30_2a3c5")
 }
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jyhfb"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 5, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 3.3999999
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_487ah"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_487ah"]
+gradient = SubResource("Gradient_487ah")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_487ah"]
+transparency = 1
+albedo_color = Color(0, 1, 0, 0.70000005)
+albedo_texture = SubResource("GradientTexture2D_487ah")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_evfwu"]
+material = SubResource("StandardMaterial3D_487ah")
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1531953430]
 script = ExtResource("1_g2els")
 health_scene = ExtResource("2_487ah")
@@ -547,3 +576,12 @@ libraries/Rogue = SubResource("AnimationLibrary_7vwb3")
 stream = ExtResource("32_gl8cc")
 
 [node name="HitTimer" type="Timer" parent="." unique_id=1380717245]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1559395073]
+emitting = false
+amount = 20
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_jyhfb")
+draw_pass_1 = SubResource("QuadMesh_evfwu")
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=155749575]

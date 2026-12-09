@@ -71,11 +71,14 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 			Type.FIRE:
 				burn_audio.play()
 				body.take_damage(FIRE_DAMAGE)
+				body.apply_effect(2,3.0)
 			Type.ICE:
 				freeze_audio.play()
+				body.apply_effect(1,3.0)
 			Type.HEAL:
 				if(not is_healing):
 					is_healing=true
+					body.apply_effect(0,3.0)
 					body.take_damage(-HEAL_AMOUNT)
 					start_healing_loop(body)
 func move():
@@ -96,7 +99,7 @@ func set_type(type:int=0)->void:
 		Type.FIRE:
 			mesh_material.albedo_color=Color.WHITE
 		Type.ICE:
-			mesh_material.albedo_color=Color.WHITE
+			pass
 		Type.HEAL:
 			mesh_material.albedo_color=Color(1,1,1,0)
 	#mesh_material.albedo_color=color_type_list[platform_type]

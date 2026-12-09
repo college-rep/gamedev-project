@@ -20,7 +20,7 @@ var velocity:Vector3=forward_direction*speed
 func _ready() -> void:
 	add_to_group("enemy_projectiles")
 	#original_res.albedo_color = Color(1.0, 1.0, 1.0, 0.0)
-	original_res.albedo_color = fire_color
+	#original_res.albedo_color = fire_color
 func _physics_process(delta: float) -> void:
 	global_position+=velocity*delta
 
